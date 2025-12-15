@@ -1,0 +1,13 @@
+---
+- hosts: all
+  become: yes
+  tasks:
+    - group:
+        name: students-inf-361
+        state: present
+
+    - user:
+        name: makune
+        groups: students-inf-361
+        shell: /bin/bash
+        create_home: yes
